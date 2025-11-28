@@ -1,0 +1,33 @@
+Bootstrap: docker
+From: rocker/r-ver:4.3.1
+
+%post
+    apt-get update && apt-get install -y \
+        libcurl4-openssl-dev \
+        libssl-dev \
+        libxml2-dev \
+        libgit2-dev \
+        pandoc \
+        && rm -rf /var/lib/apt/lists/*
+
+    R -e "install.packages(c('tidyverse','mice','optparse','purrr'), repos='https://cloud.r-project.org/')"
+
+%environment
+    export PATH=/usr/local/bin:$PATH
+Bootstrap: docker
+From: rocker/r-ver:4.3.1
+
+%post
+    apt-get update && apt-get install -y \
+        libcurl4-openssl-dev \
+        libssl-dev \
+        libxml2-dev \
+        libgit2-dev \
+        pandoc \
+        && rm -rf /var/lib/apt/lists/*
+
+    R -e "install.packages(c('tidyverse','mice','optparse','purrr','magrittr','gtsummary','tableone','doParallel','Boruta'), repos='https://cloud.r-project.org/')"
+
+%environment
+    export PATH=/usr/local/bin:$PATH
+
